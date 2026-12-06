@@ -233,6 +233,11 @@ class _KeepOpenFile:
         return iter(self._file)
 
 
+def visible_length(value: str) -> int:
+    """Return the length of ``value`` with ANSI escape sequences removed."""
+    return len(strip_ansi(value))
+
+
 def echo(
     message: object = None,
     file: t.IO[t.Any] | None = None,
